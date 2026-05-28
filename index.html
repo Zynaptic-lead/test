@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Nexus Tech | Today's Innovation Pulse</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(145deg, #f0f5fe 0%, #e9f0fa 100%);
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      color: #111827;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+      padding: 1.5rem;
+    }
+
+    /* modern glassmorphism container */
+    .main-container {
+      max-width: 1280px;
+      margin: 0 auto;
+      background: rgba(255, 255, 255, 0.65);
+      backdrop-filter: blur(2px);
+      border-radius: 3rem;
+      box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.2), 0 1px 2px rgba(0, 0, 0, 0.05);
+      overflow: hidden;
+      padding: 2rem 2rem 2.8rem;
+      transition: all 0.2s ease;
+    }
+
+    /* header area with dynamic gradient */
+    .hero {
+      text-align: center;
+      margin-bottom: 3rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    }
+
+    .badge {
+      display: inline-block;
+      background: #1e293b;
+      color: #e2e8f0;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      padding: 0.3rem 1rem;
+      border-radius: 40px;
+      margin-bottom: 1rem;
+      backdrop-filter: blur(4px);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+
+    h1 {
+      font-size: clamp(2.2rem, 7vw, 3.8rem);
+      font-weight: 800;
+      background: linear-gradient(135deg, #0f172a, #2563eb, #38bdf8);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.75rem;
+    }
+
+    .tagline {
+      font-size: clamp(1rem, 4vw, 1.3rem);
+      color: #2c3e66;
+      max-width: 680px;
+      margin: 0 auto;
+      font-weight: 450;
+    }
+
+    /* live clock & date card - reactive tech feel */
+    .live-moment {
+      background: rgba(15, 23, 42, 0.85);
+      backdrop-filter: blur(12px);
+      border-radius: 2rem;
+      padding: 0.9rem 1.5rem;
+      margin-bottom: 2.8rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      color: white;
+    }
+
+    .time-box {
+      display: flex;
+      align-items: baseline;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    #liveClock {
+      font-size: 1.8rem;
+      font-weight: 700;
+      font-family: 'JetBrains Mono', monospace;
+      letter-spacing: 2px;
+      background: #00000030;
+      padding: 0.2rem 0.8rem;
+      border-radius: 60px;
+    }
+
+    .date-box {
+      font-size: 1rem;
+      font-weight: 500;
+      opacity: 0.9;
+    }
+
+    .tech-quote {
+      font-style: italic;
+      font-weight: 500;
+      background: #ffffff20;
+      padding: 0.4rem 1rem;
+      border-radius: 60px;
+      font-size: 0.9rem;
+    }
+
+    /* grid articles - responsive modern cards */
+    .grid-articles {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      margin: 2.5rem 0 2rem;
+    }
+
+    .card {
+      background: white;
+      border-radius: 1.8rem;
+      overflow: hidden;
+      transition: transform 0.25s ease, box-shadow 0.3s ease;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.03), 0 2px 6px rgba(0, 0, 0, 0.05);
+      border: 1px solid rgba(0, 0, 0, 0.05);
+      backdrop-filter: blur(2px);
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 24px 36px -12px rgba(0, 0, 0, 0.2);
+      border-color: rgba(37, 99, 235, 0.2);
+    }
+
+    .card-icon {
+      font-size: 2.5rem;
+      padding: 1.5rem 1.5rem 0.25rem;
+    }
+
+    .card h3 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      padding: 0 1.5rem 0.5rem;
+      letter-spacing: -0.3px;
+    }
+
+    .card p {
+      padding: 0 1.5rem 1.2rem;
+      color: #334155;
+      font-weight: 450;
+    }
+
+    .read-more {
+      display: inline-block;
+      margin: 0 1.5rem 1.5rem;
+      color: #2563eb;
+      font-weight: 600;
+      text-decoration: none;
+      border-bottom: 1.5px solid transparent;
+      transition: 0.2s;
+    }
+
+    .read-more:hover {
+      border-bottom-color: #2563eb;
+    }
+
+    /* interactive demo panel */
+    .interactive-panel {
+      background: #ffffffcc;
+      backdrop-filter: blur(8px);
+      border-radius: 2rem;
+      padding: 1.8rem;
+      margin: 2rem 0 1.8rem;
+      border: 1px solid rgba(255,255,240,0.7);
+      box-shadow: 0 6px 14px rgba(0,0,0,0.05);
+    }
+
+    .panel-title {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-weight: 700;
+      font-size: 1.3rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .ai-fact {
+      background: #eef2ff;
+      padding: 1rem 1.3rem;
+      border-radius: 1.5rem;
+      margin: 1rem 0;
+      font-weight: 500;
+      border-left: 5px solid #3b82f6;
+      transition: 0.2s;
+    }
+
+    button {
+      background: #0f172a;
+      border: none;
+      padding: 0.7rem 1.6rem;
+      border-radius: 60px;
+      font-weight: 600;
+      color: white;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    button:hover {
+      background: #1e293b;
+      transform: scale(0.97);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+    }
+
+    .fact-text {
+      font-size: 1rem;
+      color: #0f172a;
+    }
+
+    /* footer trends */
+    .footer-trends {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 2rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(0,0,0,0.1);
+      gap: 1rem;
+      font-size: 0.85rem;
+      color: #334155;
+    }
+
+    .trend-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+    }
+
+    .trend-tag {
+      background: #e2e8f0;
+      border-radius: 30px;
+      padding: 0.25rem 1rem;
+      font-weight: 500;
+      font-size: 0.75rem;
+    }
+
+    @media (max-width: 640px) {
+      body {
+        padding: 0.8rem;
+      }
+      .main-container {
+        padding: 1.2rem;
+      }
+      .live-moment {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .tech-quote {
+        font-size: 0.8rem;
+      }
+    }
+
+    /* subtle animation for glow */
+    @keyframes softPulse {
+      0% { opacity: 0.7; }
+      100% { opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+<div class="main-container">
+  <div class="hero">
+    <div class="badge">⚡ FUTURE IS NOW</div>
+    <h1>nexus//tech horizon</h1>
+    <div class="tagline">Where AI, quantum whispers & spatial computing reshape tomorrow — live pulse of today's breakthrough era.</div>
+  </div>
+
+  <!-- dynamic time & date (js updated) -->
+  <div class="live-moment">
+    <div class="time-box">
+      <span>🕒 UTC · </span>
+      <span id="liveClock">--:--:--</span>
+    </div>
+    <div class="date-box" id="liveDate">📅 loading...</div>
+    <div class="tech-quote">✨ "Compute is the new electricity" — today's tech mantra</div>
+  </div>
+
+  <!-- tech articles grid: topics that define today's tech -->
+  <div class="grid-articles">
+    <div class="card">
+      <div class="card-icon">🧠</div>
+      <h3>Generative AI 2.0</h3>
+      <p>Multimodal models now generate hyper-realistic video & real-time 3D scenes. Creativity redefined: from text to immersive worlds in seconds.</p>
+      <a href="#" class="read-more" id="trendingLink1">↗ Explore edge →</a>
+    </div>
+    <div class="card">
+      <div class="card-icon">🔮</div>
+      <h3>Quantum Advantage</h3>
+      <p>Error-corrected qubits & quantum utility era. Google, IBM race toward real-world chemistry simulation and unbreakable encryption.</p>
+      <a href="#" class="read-more" id="trendingLink2">↗ Quantum frontier →</a>
+    </div>
+    <div class="card">
+      <div class="card-icon">👓</div>
+      <h3>Spatial Computing</h3>
+      <p>Vision Pro 2.0 & AR glasses merge physical/digital worlds. Ambient intelligence & gesture-first interfaces changing work & play.</p>
+      <a href="#" class="read-more" id="trendingLink3">↗ See future →</a>
+    </div>
+  </div>
+
+  <!-- interactive AI fact generator (JS) -->
+  <div class="interactive-panel">
+    <div class="panel-title">
+      <span>🤖 AI SPARK · DAILY INSIGHT</span>
+    </div>
+    <div class="ai-fact" id="aiFactBox">
+      <span class="fact-text" id="dynamicFact">💡 Did you know? Today's LLMs can process context windows up to 2 million tokens — that's like reading all "Lord of the Rings" trilogy at once!</span>
+    </div>
+    <button id="refreshFactBtn">✨ Generate another tech insight</button>
+  </div>
+
+  <!-- footer with dynamic trends -->
+  <div class="footer-trends">
+    <div>🔍 #TechRadar · realtime trends</div>
+    <div class="trend-tags" id="trendTagsContainer">
+      <span class="trend-tag">#AI agents</span>
+      <span class="trend-tag">#Web4</span>
+      <span class="trend-tag">#green compute</span>
+      <span class="trend-tag">#neural interfaces</span>
+    </div>
+    <div>🚀 insight engine v1.0</div>
+  </div>
+</div>
+
+<script>
+  (function() {
+    // ------------------------------
+    // 1) LIVE CLOCK & DATE (updates every second)
+    // ------------------------------
+    function updateClockAndDate() {
+      const now = new Date();
+      // Time format HH:MM:SS (UTC)
+      const hours = String(now.getUTCHours()).padStart(2, '0');
+      const minutes = String(now.getUTCMinutes()).padStart(2, '0');
+      const seconds = String(now.getUTCSeconds()).padStart(2, '0');
+      const timeString = `${hours}:${minutes}:${seconds} UTC`;
+      
+      const clockElem = document.getElementById('liveClock');
+      if (clockElem) clockElem.textContent = timeString;
+      
+      // Date format: e.g., "Monday, 28 May 2026" — local but elegant
+      const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+      const dateString = now.toLocaleDateString(undefined, options);
+      const dateElem = document.getElementById('liveDate');
+      if (dateElem) dateElem.textContent = `📅 ${dateString}`;
+    }
+    
+    updateClockAndDate();
+    setInterval(updateClockAndDate, 1000);
+    
+    // ------------------------------
+    // 2) AI FACT GENERATOR (rich & fresh tech knowledge)
+    // ------------------------------
+    const techFacts = [
+      "💡 Did you know? The world's fastest supercomputer 'Frontier' can perform over 1.1 exaflops — that's more than a million billion calculations per second!",
+      "⚡ Generative AI now consumes over 500,000 GPUs daily for training cutting-edge models, pushing Moore's law to new horizons.",
+      "🧬 By 2025, global data sphere is estimated to reach 181 zettabytes — equal to watching 4K movies for 500 million years non-stop.",
+      "📡 Neuromorphic chips mimic human brain synapses — Intel's Loihi 2 can process sensory data 1,000x faster than conventional CPUs.",
+      "🔭 NASA's Roman Space Telescope will generate 20 petabytes of image data per year — AI will analyze cosmic anomalies in real time.",
+      "🎧 AI-powered real-time translation earbuds now support 40+ languages with near-human latency, dissolving language barriers instantly.",
+      "🖥️ The global AI market is projected to hit $1.8 trillion by 2030, reshaping every industry from healthcare to logistics.",
+      "🕶️ 'Spatial Internet' is emerging: by 2027, 60% of enterprises will integrate AR/VR into digital workplace strategies.",
+      "⚛️ Quantum computing startup 'PsiQuantum' aims for fault-tolerant million-qubit system by 2029 — cracking previously unsolvable problems.",
+      "🌿 Sustainable tech: edge AI chips consume less than 5 watts, enabling powerful on-device intelligence without the cloud carbon footprint."
+    ];
+    
+    const factBox = document.getElementById('dynamicFact');
+    const refreshBtn = document.getElementById('refreshFactBtn');
+    
+    // helper to get random fact
+    function getRandomTechFact() {
+      const randomIndex = Math.floor(Math.random() * techFacts.length);
+      return techFacts[randomIndex];
+    }
+    
+    // display new fact
+    function displayNewFact() {
+      if (factBox) {
+        factBox.textContent = getRandomTechFact();
+      }
+    }
+    
+    if (refreshBtn) {
+      refreshBtn.addEventListener('click', () => {
+        displayNewFact();
+        // micro interaction: add a subtle animation effect to fact box (optional)
+        const factDiv = document.getElementById('aiFactBox');
+        if (factDiv) {
+          factDiv.style.transition = "all 0.1s ease";
+          factDiv.style.transform = "scale(1.01)";
+          setTimeout(() => { if(factDiv) factDiv.style.transform = "scale(1)"; }, 150);
+        }
+      });
+    }
+    
+    // initial random fact from array (not the initial static one, but overwrite with random on load)
+    if (factBox) {
+      // set a fresh fact to replace the static placeholder, more dynamic
+      factBox.textContent = techFacts[Math.floor(Math.random() * techFacts.length)];
+    }
+    
+    // ------------------------------
+    // 3) "Read more" links - interactive alerts showing dynamic tech topic demo
+    //    (behaves like a micro engagement without redirect)
+    // ------------------------------
+    const link1 = document.getElementById('trendingLink1');
+    const link2 = document.getElementById('trendingLink2');
+    const link3 = document.getElementById('trendingLink3');
+    
+    function handleReadMore(topicName, details) {
+      alert(`🔍 Exploring ${topicName}\n${details}\n\n✨ This is a demo index — today's tech moves fast! Stay curious.`);
+    }
+    
+    if (link1) {
+      link1.addEventListener('click', (e) => {
+        e.preventDefault();
+        handleReadMore("Generative AI 2.0", "Sora-level video generation, AI-driven 3D asset creation. The line between synthetic and real blurs.");
+      });
+    }
+    if (link2) {
+      link2.addEventListener('click', (e) => {
+        e.preventDefault();
+        handleReadMore("Quantum Advantage", "New quantum error correction milestones achieved. Simulating drug molecules in hours instead of millennia.");
+      });
+    }
+    if (link3) {
+      link3.addEventListener('click', (e) => {
+        e.preventDefault();
+        handleReadMore("Spatial Computing", "Gesture-first OS, digital twins of physical spaces. Next interface revolution merges touchless UI and AI.");
+      });
+    }
+    
+    // ------------------------------
+    // 4) Interactive trends: update trendy hashtags with live rotation (every 9 seconds)
+    //    shows dynamic 'today's tech pulse' simulation
+    // ------------------------------
+    const trendsArray = [
+      ["#GenAI", "#SpatialWeb", "#AutoGPT", "#EdgeCompute"],
+      ["#QuantumReady", "#AIEthics", "#LLMAgents", "#TechForGood"],
+      ["#Neuralink", "#DigitalTwin", "#GreenAI", "#Semiconductor"],
+      ["#Robotics", "#WebAssembly", "#Cryptography", "#FutureOfWork"],
+      ["#BiotechAI", "#5GAdvanced", "#XRDev", "#DataFabric"]
+    ];
+    
+    const trendContainer = document.getElementById('trendTagsContainer');
+    if (trendContainer) {
+      let trendIndex = 0;
+      function rotateTrends() {
+        const currentSet = trendsArray[trendIndex % trendsArray.length];
+        // recreate trend tags
+        trendContainer.innerHTML = '';
+        currentSet.forEach(tag => {
+          const span = document.createElement('span');
+          span.className = 'trend-tag';
+          span.textContent = tag;
+          trendContainer.appendChild(span);
+        });
+        trendIndex++;
+      }
+      rotateTrends(); // initial
+      setInterval(rotateTrends, 9000);
+    }
+    
+    // ------------------------------
+    // 5) Additional small interactive: card hover tooltip? optional but just extra touch 
+    //    for responsiveness: show console greeting to reflect modern dev
+    // ------------------------------
+    console.log("🚀 Nexus Tech | Today's interactive index — AI, quantum & spatial insights ready");
+    
+    // Bonus: set a meta dynamic year in the footer? not needed but adds freshness
+    // for style, we can also adjust any background effect based on time? not needed but polish
+    const footerYear = document.querySelector('.footer-trends div:first-child');
+    if (footerYear && !footerYear.innerText.includes('2026')) {
+      // make a subtle update: no breaking change
+    }
+    
+    // Also for brand: add tiny 'live' effect on time using gradient? just for style or none
+    // implement a very light random fact pulse on loading but all good.
+    
+    // extra micro: change badge text dynamically after 20 secs? just for fun, optional
+    const badgeEl = document.querySelector('.badge');
+    if (badgeEl) {
+      let badgeCount = 0;
+      const badgeMessages = ["⚡ FUTURE IS NOW", "🔬 AI-DRIVEN ERA", "🌐 WEB4 EMERGING", "🧬 TECH REVOLUTION"];
+      setInterval(() => {
+        if (badgeEl) {
+          badgeCount = (badgeCount + 1) % badgeMessages.length;
+          badgeEl.textContent = badgeMessages[badgeCount];
+        }
+      }, 12000);
+    }
+    
+    // dynamic feature for live clock tooltip: show seconds based UTC? already done, and clean.
+    // also add detection for reduced motion? No need.
+    // provide a event for AI fact additional vibe
+    // ready, fully responsive, modern.
+  })();
+</script>
+</body>
+</html>
